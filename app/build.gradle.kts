@@ -18,10 +18,10 @@ repositories {
 
 dependencies {
     // This dependency is used by the application.
-    implementation(libs.guava) 
+    implementation(libs.guava)
     
-
-implementation("com.deadlock-api:deadlock-api-client:0.1.0")
+    // Local Deadlock API Client
+    implementation("com.deadlock-api:api:1.0.0")
 }
 
 
@@ -29,8 +29,8 @@ testing {
     suites {
         // Configure the built-in test suite
         val test by getting(JvmTestSuite::class) {
-            // Use JUnit4 test framework
-            useJUnit("4.13.2")
+            // Use JUnit5 test framework
+            useJUnitJupiter("5.10.0")
         }
     }
 }
@@ -44,5 +44,5 @@ java {
 
 application {
     // Define the main class for the application.
-    mainClass = "org.example.App"
+    mainClass = "laptop.App"
 }
